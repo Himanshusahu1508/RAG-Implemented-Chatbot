@@ -16,7 +16,7 @@ with open("texts.pkl", "rb") as f:
 embedder = SentenceTransformer('multi-qa-MiniLM-L6-cos-v1')
 
 
-genai.configure(api_key="AIzaSyDi164J3DwvtxKA1UXAjVQU-QuAxa7nCgU")
+genai.configure(api_key="")
 model = genai.GenerativeModel("models/gemini-2.5-flash-lite")
 
 
