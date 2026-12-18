@@ -3,6 +3,10 @@ import faiss, pickle, numpy as np
 from sentence_transformers import SentenceTransformer
 import google.generativeai as genai
 import re
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 #Adding memory seeing the app performance for 3 turns
 if "history" not in st.session_state:
@@ -16,7 +20,7 @@ with open("texts.pkl", "rb") as f:
 embedder = SentenceTransformer('multi-qa-MiniLM-L6-cos-v1')
 
 
-genai.configure(api_key="")
+genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
 model = genai.GenerativeModel("models/gemini-2.5-flash-lite")
 
 
